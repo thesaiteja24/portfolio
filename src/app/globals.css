@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+/* Aceternity components use dark: classes; follow the site theme, not the OS. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Design tokens. Accent and heading font can be overridden from /admin. */
+:root {
+  --paper: #ffffff;
+  --surface: #f4f5f7;
+  --raised: #fafafb;
+  --ink: #090a0c;
+  --muted: #454b55;
+  --faint: #636a76;
+  --line: rgb(0 0 0 / 0.11);
+  --wash: #eef0f4;
+  --dot: rgb(0 0 0 / 0.09);
+  --trail-cold: #8d95a5;
+  --accent: #2f54c7;
+  --danger: #a3213a;
+  --glow-strength: 0.4;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-geist), system-ui, sans-serif;
+  --font-code: var(--font-geist-mono), ui-monospace, monospace;
+  --font-heading: var(--font-sans);
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --paper: #0a0a0a;
+  --surface: #0d0f12;
+  --raised: #171a20;
+  --ink: #fafafb;
+  --muted: #aeb3bd;
+  --faint: #858c98;
+  --line: rgb(255 255 255 / 0.1);
+  --wash: #121419;
+  --dot: rgb(255 255 255 / 0.08);
+  --trail-cold: #c9cfdb;
+  --accent: #8eadff;
+  --danger: #ff98a8;
+  --glow-strength: 1;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --shadow-input: 0px 2px 3px -1px rgb(0 0 0 / 0.1), 0px 1px 0px 0px rgb(25 28 33 / 0.02), 0px 0px 0px 1px rgb(25 28 33 / 0.08);
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-faint: var(--faint);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-wash: var(--wash);
+  --color-accent: var(--accent);
+  --color-brand: #3b6cf6;
+  --color-danger: var(--danger);
+  --font-heading: var(--font-heading);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-code);
+}
+
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { background: var(--paper); color: var(--ink); font-family: var(--font-sans); font-size: 1rem; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--font-heading); font-weight: 700; line-height: 1.12; letter-spacing: -0.035em; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  ::selection { background: rgb(79 125 255 / 0.32); }
+  [id] { scroll-margin-top: 7rem; }
+}
+
+@layer components {
+  /* Type scale: h1, closing headline, two sub-heading sizes, lede, body (1rem), small (0.875rem), meta (0.8125rem). */
+  .h1 { font-size: clamp(2.5rem, 1.5rem + 4vw, 4rem); font-weight: 500; line-height: 1.14; letter-spacing: -0.04em; }
+  .h-cta { font-size: clamp(2.5rem, 1.7rem + 3vw, 3.5rem); font-weight: 500; line-height: 1.08; letter-spacing: -0.04em; }
+  .serif { font-family: var(--font-source-serif), Georgia, serif; font-weight: 400; letter-spacing: -0.02em; }
+
+  /* Buttons: a lit gradient face with a hairline ring. Both kinds share one size. */
+  .cta { display: inline-flex; align-items: center; justify-content: center; min-height: 2.25rem; padding: 0.3rem 0.875rem; border-radius: 10px; font-size: 0.84375rem; font-weight: 500; letter-spacing: -0.01em; transition: filter 0.15s ease, scale 0.15s ease; }
+  .cta:hover { filter: brightness(1.08); }
+  .cta:active { scale: 0.98; }
+  .cta-primary { color: #fff; background: linear-gradient(#4a7bff, #2a57d9); box-shadow: 0 0 0 1px #2147b8, inset 0 1px 0 rgb(255 255 255 / 0.25), inset 0 -3px 6px -3px rgb(8 24 80 / 0.35), 0 2px 4px rgb(20 50 150 / 0.2); }
+  .cta-secondary { color: var(--ink); background: linear-gradient(var(--raised), var(--surface)); box-shadow: 0 0 0 1px var(--line), 0 2px 4px rgb(0 0 0 / 0.06); }
+  .cta-round { border-radius: 999px; min-height: 2rem; white-space: nowrap; }
+
+  /* Frosted glass for the scrolled navbar and its menu. */
+  .glass { background: color-mix(in srgb, var(--raised) 55%, transparent); -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%); box-shadow: inset 0 0 0 1px var(--line), inset 0 1px 0 rgb(255 255 255 / 0.06), 0 10px 30px -14px rgb(0 0 0 / 0.35); }
+  .h3 { font-size: 1.25rem; line-height: 1.3; letter-spacing: -0.02em; }
+  .h3-lg { font-size: 1.5rem; line-height: 1.25; letter-spacing: -0.025em; }
+  .lede { font-size: 1.125rem; color: var(--muted); }
+  .meta { font-size: 0.8125rem; }
+  .pill { display: inline-flex; align-items: center; min-height: 1.6rem; padding: 0.05rem 0.65rem; border: 1px solid var(--line); border-radius: 999px; font-size: 0.8125rem; color: var(--muted); }
+  .link { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; transition: text-underline-offset 0.18s ease; }
+  .link:hover { text-underline-offset: 0.4em; }
+  .prose-body { max-width: 42rem; }
+  .prose-body > * + * { margin-top: 1rem; }
+  .prose-body ul { list-style: disc; padding-left: 1.25rem; }
+  .prose-body li + li { margin-top: 0.5rem; }
+  .prose-body li::marker { color: var(--accent); }
+  .prose-body ol { list-style: decimal; padding-left: 1.25rem; }
+  .prose-body h3 { font-size: 1.125rem; margin-top: 2rem; }
+  .prose-body a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.2em; }
+  .prose-body blockquote { border-left: 2px solid var(--line); padding-left: 1rem; color: var(--muted); }
+  .prose-body pre { overflow-x: auto; padding: 1rem; border: 1px solid var(--line); border-radius: 0.6rem; background: var(--surface); font-size: 0.875rem; }
+  .prose-body pre code { background: none; padding: 0; }
+  .prose-body table { display: block; overflow-x: auto; border-collapse: collapse; }
+  .prose-body :is(th, td) { border: 1px solid var(--line); padding: 0.4rem 0.75rem; text-align: left; }
+  .prose-body img { max-width: 100%; max-height: 32rem; border: 1px solid var(--line); border-radius: 0.6rem; }
+  .prose-body figcaption { margin-top: 0.4rem; font-size: 0.875rem; color: var(--muted); }
+  .callout { border: 1px solid var(--line); border-left: 3px solid var(--color-brand); border-radius: 0.6rem; background: var(--surface); padding: 0.9rem 1rem; }
+  .callout > * + * { margin-top: 0.5rem; }
+  .prose-body code { font-family: var(--font-code); font-size: 0.9em; background: var(--wash); padding: 0.1em 0.3em; border-radius: 0.2em; }
+
+}
+
+/* Hero sky: soft light from above. */
+.sky-glow { position: absolute; inset: 0; background: radial-gradient(55% 60% at 50% -10%, rgb(79 125 255 / 0.28), transparent 70%); opacity: calc(0.4 + 0.6 * var(--glow-strength)); }
+
+/* Page frame: hairline rails on both sides of the content column. */
+.frame { position: relative; width: calc(100% - 2rem); max-width: 72rem; margin-inline: auto; border-inline: 1px solid var(--line); }
+.frame::before, .frame::after { content: ""; position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); }
+.frame::before { left: -9px; }
+.frame::after { right: -9px; }
+.dots { background-image: radial-gradient(var(--dot) 1px, transparent 1px); background-size: 14px 14px; }
+
+/* Request flow. */
+.net { --wire: #dfe2e8; --node: #ffffff; --lit: #1c2233; }
+[data-theme="dark"] .net { --wire: #3a3d44; --node: #141414; --lit: #ffffff; }
+
+/* The theme switch animates a circle itself, so turn off the default cross-fade. */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+@media (prefers-reduced-motion: reduce) {
+  .net-light { display: none; }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; }
+}
+
+@media print {
+  header, footer, .no-print { display: none !important; }
+}

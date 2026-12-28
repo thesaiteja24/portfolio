@@ -31,6 +31,44 @@ test("navigation reaches the contact block", async ({ page, isMobile }) => {
   await expect(page.locator("#contact")).toBeInViewport();
 });
 
+test("a tap outside closes the menu", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "the menu is for narrow screens");
+  const button = page.getByRole("button", { name: "Menu" });
+  await button.click();
+  await expect(button).toHaveAttribute("aria-expanded", "true");
+  await page.mouse.click(20, 600);
+  await expect(button).toHaveAttribute("aria-expanded", "false");
+});
+
+test("the back to top arrow appears a quarter of the way down", async ({ page }) => {
+  const arrow = page.getByRole("link", { name: "Back to top" });
+  await expect(arrow).toBeHidden();
+  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+  await expect(arrow).toBeVisible();
+  await arrow.click();
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+  await expect(arrow).toBeHidden();
+});
+
+test("the menu button stays on screen with large text", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "the menu is for narrow screens");
+  await page.addStyleTag({ content: "html { font-size: 200% !important }" });
+  await expect(page.getByRole("button", { name: "Menu" })).toBeInViewport({ ratio: 1 });
+});
+
+test("browser colours follow the chosen theme", async ({ page }) => {
+  await page.getByRole("button", { name: "Switch between light and dark" }).click();
+  await expect
+    .poll(() =>
+      page.evaluate(() => {
+        const dark = document.documentElement.dataset.theme === "dark";
+        const meta = (name: string) => [...document.querySelectorAll<HTMLMetaElement>(`meta[name="${name}"]`)].map((m) => m.content);
+        return meta("theme-color").every((c) => c === (dark ? "#0a0a0a" : "#ffffff")) && meta("color-scheme")[0] === (dark ? "dark" : "light");
+      }),
+    )
+    .toBe(true);
+});
+
 test("the character field lights up under the pointer and dies out", async ({ page, isMobile }) => {
   test.skip(isMobile, "pointer effect");
   const blue = () =>
@@ -52,7 +90,24 @@ test("the character field lights up under the pointer and dies out", async ({ pa
   await expect.poll(blue, { timeout: 4000 }).toBe(0);
 });
 
+test("only the scripts from the build may run inline", async ({ page }) => {
+  await expect(page.locator('meta[http-equiv="Content-Security-Policy"]')).toHaveAttribute("content", /sha256-/);
+  const ran = await page.evaluate(() => {
+    const script = document.createElement("script");
+    script.textContent = "window.injected = true";
+    document.head.append(script);
+    return "injected" in window;
+  });
+  expect(ran).toBe(false);
+});
+
+test("the name in the header goes back to the top", async ({ page }) => {
+  await page.evaluate(() => window.scrollTo({ top: 900, behavior: "instant" }));
+  await page.locator("header").getByRole("link", { name: /Sai Teja/ }).click();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+});
+
 test("search and sharing files are served", async ({ request }) => {
   for (const path of ["/sitemap.xml", "/robots.txt", "/llms.txt", "/opengraph-image"]) expect((await request.get(path)).status(), path).toBe(200);
-  expect((await request.get("/projects/nothing-here")).status()).toBe(404);
+  for (const path of ["/admin", "/projects/nothing-here"]) expect((await request.get(path)).status(), path).toBe(404);
 });

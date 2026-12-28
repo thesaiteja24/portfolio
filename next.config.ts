@@ -3,15 +3,15 @@ import type { NextConfig } from "next";
 const dev = process.env.NODE_ENV === "development";
 
 /*
- * Scripts, styles, fonts and requests stay on this site. Inline script and style are
- * allowed because Next and the theme script need them without per-request nonces,
- * which would stop pages being prerendered.
+ * Scripts, styles, fonts and requests stay on this site. Inline style is allowed. Inline
+ * script is allowed here only so that scripts/csp-hashes.mjs can narrow it, after the
+ * build, to the exact scripts each page holds.
  */
 const policy = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https:",
+  "img-src 'self' data: blob:",
   "font-src 'self'",
   `connect-src 'self'${dev ? " ws: wss:" : ""}`,
   "frame-ancestors 'none'",

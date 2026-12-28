@@ -9,5 +9,5 @@ export default defineConfig({
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },
     { name: "phone", use: { ...devices["Pixel 7"] } },
   ],
-  webServer: { command: "bunx next build && bunx next start -p 3100", url: "http://localhost:3100", timeout: 240_000 },
+  webServer: { command: "bun run build && bunx next start -p 3100", url: "http://localhost:3100", timeout: 240_000 },
 });

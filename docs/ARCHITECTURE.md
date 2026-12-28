@@ -19,5 +19,4 @@ tests                     unit tests (node --test); tests/e2e holds the browser 
 - Diagrams are laid out and routed at build time; none of that code is sent to the browser.
 - Every route is prerendered at build time. There is no server data and no secret.
 - Homepage sections are a registry in `components/sections/index.tsx`; `site.sections` sets order and visibility.
-- A Content-Security-Policy and related headers are set in `next.config.ts`. After the build,
-  `scripts/csp-hashes.mjs` limits inline scripts to the ones each page holds, by hash.
+- A Content-Security-Policy and related headers are set in `next.config.ts`.

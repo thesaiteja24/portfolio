@@ -90,17 +90,6 @@ test("the character field lights up under the pointer and dies out", async ({ pa
   await expect.poll(blue, { timeout: 4000 }).toBe(0);
 });
 
-test("only the scripts from the build may run inline", async ({ page }) => {
-  await expect(page.locator('meta[http-equiv="Content-Security-Policy"]')).toHaveAttribute("content", /sha256-/);
-  const ran = await page.evaluate(() => {
-    const script = document.createElement("script");
-    script.textContent = "window.injected = true";
-    document.head.append(script);
-    return "injected" in window;
-  });
-  expect(ran).toBe(false);
-});
-
 test("the name in the header goes back to the top", async ({ page }) => {
   await page.evaluate(() => window.scrollTo({ top: 900, behavior: "instant" }));
   await page.locator("header").getByRole("link", { name: /Sai Teja/ }).click();
